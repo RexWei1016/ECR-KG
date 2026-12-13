@@ -5,6 +5,14 @@ type: software
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/RexWei1016/ECR-KG"
+doi: 10.5281/zenodo.25157133
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25157133
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25157134
+    description: "Version 1.0.0"
 authors:
   - given-names: "Che-Jui"
     family-names: "Chang"

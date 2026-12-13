@@ -1,5 +1,9 @@
 # ECR-KG
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157133.svg)](https://doi.org/10.5281/zenodo.25157133)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25157133 (all versions); version 1.0.0: https://doi.org/10.5281/zenodo.25157134.
+
 Reference implementation of **ECR-KG**, a retrieval-augmented generation method for biomedical multiple-choice question answering. It has three online stages and one offline indexing step:
 
 1. **Entity-centric query rewriting** (paper §3.3; Algorithm 2 lines 1–2). A 4-bit LLaMA-3.1-8B extractor finds the medical entities of the question. Each entity becomes a template sub-query, and the original query (the question stem) is kept, so a question with n entities gives n + 1 sub-queries.
