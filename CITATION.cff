@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "ECR-KG"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/RexWei1016/ECR-KG"
+authors:
+  - given-names: "Che-Jui"
+    family-names: "Chang"
+    affiliation: "Department of Information Management, National Sun Yat-sen University"
+  - given-names: "Cheng-Ru"
+    family-names: "Wei"
+    affiliation: "Department of Information Management, National Sun Yat-sen University"
+  - given-names: "Wei-Po"
+    family-names: "Lee"
+    affiliation: "Department of Information Management, National Sun Yat-sen University"
+preferred-citation:
+  type: article
+  title: "ECR-KG: Entity-Centric Retrieval with Knowledge-Graph Structural Re-ranking for Biomedical Question Answering"
+  status: submitted
+  notes: "Manuscript under review. This entry will be updated when the article is published."
+  year: 2026
+  authors:
+    - given-names: "Che-Jui"
+      family-names: "Chang"
+      affiliation: "Department of Information Management, National Sun Yat-sen University"
+    - given-names: "Cheng-Ru"
+      family-names: "Wei"
+      affiliation: "Department of Information Management, National Sun Yat-sen University"
+    - given-names: "Wei-Po"
+      family-names: "Lee"
+      affiliation: "Department of Information Management, National Sun Yat-sen University"
+references:
+  - type: conference-paper
+    title: "Entity-Centric Retrieval-Augmented Generation with Knowledge-Graph Re-ranking for Biomedical Question Answering"
+    authors:
+      - given-names: "Che-Jui"
+        family-names: "Chang"
+      - given-names: "Cheng-Ru"
+        family-names: "Wei"
+      - given-names: "Wei-Po"
+        family-names: "Lee"
+    collection-title: "Proceedings of the Pacific Asia Conference on Information Systems (PACIS 2026)"
+    year: 2026
+    conference:
+      name: "PACIS 2026"

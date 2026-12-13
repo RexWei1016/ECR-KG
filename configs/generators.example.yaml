@@ -1,0 +1,8 @@
+# Example override for the generator model id (merge with
+# --config-override configs/generators.example.yaml, or set ECRKG_GEN_MODEL).
+# The paper uses three generators with the same prompt and decoding setting:
+#   mistral-675b          mistralai/Mistral-Large-3-675B-Instruct-2512
+#   nemotron-omni-30b     (model id not given in the paper; fill in)
+#   nemotron-3-super-120b (model id not given in the paper; fill in)
+generator:
+  model: mistralai/Mistral-Large-3-675B-Instruct-2512

@@ -1,0 +1,42 @@
+# ECR-KG settings as described in the paper (see README, "Paper-to-code map"
+# and "Items not specified by the paper"). Override with --config-override
+# FILE.yaml or --set section.key=value. ${VAR} is read from the environment.
+
+encoder:
+  query_model: facebook/dragon-plus-query-encoder      # Dragon query encoder (Fig. 1)
+  passage_model: facebook/dragon-plus-context-encoder  # Dragon passage encoder (Fig. 1)
+  pooling: mean                                        # not specified by the paper; implementation choice
+  max_length: 512                                      # not specified by the paper; implementation choice
+  device: null                                         # auto: cuda if available, else cpu
+  batch_size: 32
+
+extractor:                                             # M_ext: 4-bit LLaMA-3.1-8B (Paper §3.2-3.3)
+  backend: ollama                                      # or hf4bit
+  ollama_model: llama3.1:8b-instruct-q4_K_M
+  ollama_host: ${OLLAMA_HOST}                          # empty -> http://localhost:11434
+  hf_model: meta-llama/Llama-3.1-8B-Instruct
+  entity_options: {}                                   # backend defaults (implementation choice); a seed may be added
+  triple_options: {temperature: 0}                     # temperature 0 (implementation choice)
+  timeout_s: null                                      # HTTP timeout per request (engineering; null = none)
+  max_retries: 3                                       # retries on network error / HTTP 429, 5xx (engineering)
+
+index:
+  path: indexes/chroma
+  collection: ecrkg_corpus
+  space: l2                                            # squared L2 (Chroma default; implementation choice)
+
+ged:                                                   # Paper §3.4
+  alpha: 0.2                                           # Eq. (2)
+  node_indel: 1.0                                      # Fig. 2
+  edge_indel: 1.0                                      # not specified by the paper; implementation choice
+
+generator:                                             # M_gen (Paper §4.2), OpenAI-compatible endpoint
+  base_url: ${ECRKG_GEN_BASE_URL}
+  api_key: ${ECRKG_GEN_API_KEY}
+  model: ${ECRKG_GEN_MODEL}
+  temperature: 0                                       # sampling off
+  timeout_s: null                                      # HTTP timeout per request (engineering; null = none)
+  max_retries: 3                                       # retries on network error / HTTP 429, 5xx (engineering)
+
+eval:
+  k: [1, 5, 10]                                        # Acc@k

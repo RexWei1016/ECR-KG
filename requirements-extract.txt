@@ -1,0 +1,5 @@
+# Optional: hf4bit extractor backend (transformers + bitsandbytes NF4).
+# Not needed for the default Ollama backend.
+-r requirements.txt
+accelerate==1.16.0
+bitsandbytes==0.51.0
